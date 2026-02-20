@@ -1,0 +1,66 @@
+﻿@model IEnumerable<WebApplication1.Models.UrlRecord>
+
+@{
+    ViewData["Title"] = "Сокращатель ссылок";
+}
+
+<h1>Сокращатель ссылок</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div style="color: red; padding: 10px; border: 1px solid red; margin-bottom: 20px;">
+        @TempData["Error"]
+    </div>
+}
+
+<form asp-action="Create" method="post" style="margin-bottom: 30px;">
+    <input type="url" name="longUrl" placeholder="Вставьте длинную ссылку" 
+           style="width: 400px; padding: 10px;" required />
+    <button type="submit" style="padding: 10px 20px;">Сократить</button>
+</form>
+
+@if (Model.Any())
+{
+    <table border="1" cellpadding="10" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th>Длинный URL</th>
+                <th>Короткий URL</th>
+                <th>Дата создания</th>
+                <th>Переходов</th>
+                <th>Управление</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">
+                        @item.LongUrl
+                    </td>
+                    <td>
+                        <a href="/@item.ShortCode" target="_blank">
+                            @Context.Request.Host/@item.ShortCode
+                        </a>
+                    </td>
+                    <td>@item.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td style="text-align: center;">@item.ClickCount</td>
+                    <td>
+                        <a href="/Home/Edit/@item.Id" style="margin-right: 10px;">Редактировать</a>
+                        <form asp-action="Delete" method="post" style="display: inline;">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" onclick="return confirm('Точно удалить?')" 
+                                    style="background: none; border: none; color: red; cursor: pointer;">
+                                Удалить
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Пока нет ни одной ссылки. Создайте первую!</p>
+}

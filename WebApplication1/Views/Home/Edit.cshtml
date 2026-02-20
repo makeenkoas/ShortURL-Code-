@@ -1,0 +1,22 @@
+﻿@model WebApplication1.Models.UrlRecord
+
+@{
+    ViewData["Title"] = "Редактирование ссылки";
+}
+
+<h2>Редактирование ссылки</h2>
+
+<form asp-action="Edit" method="post" style="margin-top: 20px;">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div style="margin-bottom: 15px;">
+        <label style="display: block; margin-bottom: 5px;">Длинный URL:</label>
+        <input type="url" name="longUrl" value="@Model.LongUrl"
+               style="width: 500px; padding: 8px;" required />
+    </div>
+
+    <div>
+        <button type="submit" style="padding: 8px 20px;">Сохранить</button>
+        <a href="/" style="margin-left: 10px;">Отмена</a>
+    </div>
+</form>
